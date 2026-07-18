@@ -1,0 +1,7 @@
+node_modules/
+.env
+*.log
+logs/
+audit/
+server/audit.jsonl
+!docs/.gitkeep
