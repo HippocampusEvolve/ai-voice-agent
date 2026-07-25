@@ -4,7 +4,11 @@
 
 *Voice AI agent: browser recording → STT (whisper.cpp) → LLM reply → TTS (edge-tts), built on open-source and local tools.*
 
-[Живое демо](https://antonov-ai.ru/agents/voice/) · Node >= 18 · MIT
+[![CI](https://github.com/HippocampusEvolve/ai-voice-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/HippocampusEvolve/ai-voice-agent/actions/workflows/ci.yml)
+[![Node >= 18](https://img.shields.io/badge/node-%3E%3D18-339933?logo=node.js&logoColor=white)](.nvmrc)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+[Живое демо](https://antonov-ai.ru/agents/voice/)
 
 ![preview](docs/preview.png)
 

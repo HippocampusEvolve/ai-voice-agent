@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [18, 20, 22]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+
+      - name: Syntax-check every module
+        run: |
+          for file in server/*.mjs; do
+            node --check "$file"
+          done
+
+      - name: Install dependencies
+        working-directory: server
+        run: npm ci --omit=dev --no-audit --no-fund
+
+      - name: Boot the server and hit the health route
+        working-directory: server
+        run: |
+          node server.mjs &
+          server_pid=$!
+          ok=0
+          for _ in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:8787/api/llm-pool/health > /dev/null; then
+              ok=1
+              break
+            fi
+            sleep 1
+          done
+          curl -s http://127.0.0.1:8787/api/llm-pool/health || true
+          kill "$server_pid" 2>/dev/null || true
+          test "$ok" = 1
