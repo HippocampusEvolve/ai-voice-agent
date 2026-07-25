@@ -1,6 +1,25 @@
 {
   "name": "ai-voice-agent",
   "version": "1.0.0",
+  "description": "Голосовой агент: whisper.cpp STT -> LLM -> edge-tts TTS, всё на open-source. Демо: antonov-ai.ru/agents/voice",
+  "keywords": [
+    "edge-tts",
+    "llm",
+    "speech-to-text",
+    "text-to-speech",
+    "voice-assistant",
+    "whisper-cpp"
+  ],
+  "homepage": "https://antonov-ai.ru/agents/voice/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HippocampusEvolve/ai-voice-agent.git"
+  },
+  "bugs": {
+    "url": "https://github.com/HippocampusEvolve/ai-voice-agent/issues"
+  },
+  "author": "Anton Antonov",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=18"
